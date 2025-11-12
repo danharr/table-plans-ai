@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Table Plans AI — seating planner</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Table Plans — Quick seating</h1>
+
+    <section class="panel">
+      <h2>Guests</h2>
+      <textarea id="namesInput" placeholder="Paste one guest name per line (100 names example)"></textarea>
+      <div class="row">
+        <button id="loadExample">Load 10 couples example (20 guests)</button>
+        <button id="parseNames">Parse names</button>
+      </div>
+      <div id="namesCount"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Relationships</h2>
+      <div class="row">
+        <select id="personA"></select>
+        <select id="personB"></select>
+        <button id="addLike">Add Like (sit together)</button>
+        <button id="addDislike">Add Dislike (keep apart)</button>
+      </div>
+      <div class="row small">
+        Likes: <span id="likesList">none</span>
+      </div>
+      <div class="row small">
+        Dislikes: <span id="dislikesList">none</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Table settings</h2>
+      <div class="row small">
+        <label>Table count: <input type="number" id="tableCount" min="1" placeholder="optional"></label>
+        <label>Target table size: <input type="number" id="tableSize" min="1" placeholder="optional"></label>
+      </div>
+      <div class="row">
+        <button id="generate">Generate seating</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Result</h2>
+      <div id="resultArea">No plan yet</div>
+    </section>
+
+    <footer>
+      <small>Simple demo. Backend uses a greedy/backtracking heuristic; it works well for typical wedding sizes (~100 guests).</small>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
